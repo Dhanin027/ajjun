@@ -1,19 +1,27 @@
 {
-  "name": "zoho-books-clone",
+  "name": "ajjun-tex-crm",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/domain.test.mjs",
+    "typecheck": "tsc -p tsconfig.app.json",
+    "build:secure": "vite build --mode secure --outDir dist-secure",
+    "start": "node --experimental-strip-types server/start.mjs",
+    "user:add": "node --experimental-strip-types server/user.mjs",
+    "test:security": "node --experimental-strip-types --test tests/security.test.mjs",
+    "user:manage": "node --experimental-strip-types server/manage-user.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.23.0"
+    "react-router-dom": "^6.23.0",
+    "zod": "3.25.76"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
